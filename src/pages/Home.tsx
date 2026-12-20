@@ -1,14 +1,14 @@
 import Meta from "@/components/Meta"
 import { discography } from "@/lib/discography"
 import { siteConfig } from "@/siteconfig"
-import { Icon } from "@iconify/react"
 import { useGSAP } from "@gsap/react"
+import { Icon } from "@iconify/react"
 import gsap from "gsap"
 import { useRef } from "react"
 import { Link } from "react-router"
 
 const Home = () => {
-    const heroRef = useRef<HTMLDivElement>(null)
+    const homeRef = useRef<HTMLDivElement>(null)
     const latestRelease = discography[0]
 
     useGSAP(() => {
@@ -19,15 +19,40 @@ const Home = () => {
             stagger: 0.12,
             ease: "power3.out",
         })
-    }, { scope: heroRef })
+
+        gsap.from("#latest-release", {
+            scrollTrigger: {
+                trigger: "#latest-release",
+                start: "top 80%",
+                toggleActions: "play reverse play reverse",
+            },
+            autoAlpha: 0,
+            y: 24,
+            ease: "circ.out",
+        })
+
+        gsap.from(".streaming-link", {
+            scrollTrigger: {
+                trigger: "#latest-release",
+                start: "top 60%",
+                toggleActions: "play reverse play reverse",
+            },
+            autoAlpha: 0,
+            x: 24,
+            duration: 2,
+            stagger: 0.12,
+            ease: "power3.out",
+        })
+    }, { scope: homeRef })
 
     return (
         <>
             <Meta />
 
-            <div className="min-h-screen w-full">
+            <div
+                ref={homeRef}
+                className="min-h-screen w-full">
                 <section
-                    ref={heroRef}
                     className="relative min-h-[calc(100dvh-60px)] w-full overflow-hidden px-6 py-12 md:px-12 lg:px-20"
                 >
                     <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -91,7 +116,9 @@ const Home = () => {
                 </section>
 
                 {latestRelease && (
-                    <section className="border-t border-border px-6 py-16 md:px-12 lg:px-20">
+                    <section
+                        id="latest-release"
+                        className="border-t border-border px-6 py-16 md:px-12 lg:px-20">
                         <div className="mx-auto max-w-6xl">
                             <div className="mb-7 flex items-end justify-between gap-4">
                                 <div>
@@ -143,7 +170,7 @@ const Home = () => {
                                                 href={platform.link}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-2 text-xs font-bold transition-colors hover:border-pink-300 hover:bg-pink-50 hover:text-pink-600"
+                                                className="streaming-link inline-flex items-center gap-2 rounded-full border border-border px-3 py-2 text-xs font-bold transition-colors hover:border-pink-300 hover:bg-pink-50 hover:text-pink-600"
                                             >
                                                 <Icon icon={platform.icon} width={16} />
                                                 {platform.name}
