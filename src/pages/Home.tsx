@@ -1,5 +1,6 @@
 import Meta from "@/components/Meta"
 import { discography } from "@/lib/discography"
+import { cn } from "@/lib/utils"
 import { siteConfig } from "@/siteconfig"
 import { useGSAP } from "@gsap/react"
 import { Icon } from "@iconify/react"
@@ -170,7 +171,10 @@ const Home = () => {
                                                 href={platform.link}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="streaming-link inline-flex items-center gap-2 rounded-full border border-border px-3 py-2 text-xs font-bold transition-colors hover:border-pink-300 hover:bg-pink-50 hover:text-pink-600"
+                                                className={cn(
+                                                    "streaming-link inline-flex items-center gap-2 rounded-full border border-border px-3 py-2 text-xs font-bold transition-colors hover:border-pink-300 hover:bg-pink-50 hover:text-pink-600",
+                                                    platform.link === "#" && "grayscale pointer-events-none"
+                                                )}
                                             >
                                                 <Icon icon={platform.icon} width={16} />
                                                 {platform.name}
