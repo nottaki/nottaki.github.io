@@ -1,3 +1,4 @@
+import AutoScrollTop from "@/components/AutoScrollTop.tsx"
 import "@/lib/gsap"
 import 'lenis/dist/lenis.css'
 import { StrictMode } from 'react'
@@ -10,6 +11,7 @@ import { Commissions, Contact, Discography, Home, NotFoundPage } from './pages'
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
+      <AutoScrollTop />
       <Routes>
         <Route element={<App />}>
           <Route index element={<Home />} />
